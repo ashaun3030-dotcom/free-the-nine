@@ -17,20 +17,46 @@
 @font-face{font-family:B612;font-weight:400;font-display:swap;src:url(b612-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:B612;font-weight:700;font-display:swap;src:url(b612-latin-700-normal.woff2) format('woff2')}
 html,body{margin:0;background:#000;color:#f1f0ec;font:16px/1.45 B612,'Trebuchet MS',sans-serif}
+/* The Home Screen height fix below: the page is as tall as the screen, and everything pinned to the screen's edges is pinned to that */
+html.deep{height:var(--full)!important;min-height:0!important}
+html.deep body{position:absolute!important;left:0;top:0}
+html.deep body:not(.turned){width:100%!important;height:var(--full)!important;transform:translateZ(0)}
 </style>
+<script>
+// Opened from the Home Screen, an iPhone says the page is shorter than the screen by the height of the status bar, which leaves a black strip at the bottom.
+if (navigator.standalone === true) (function () {
+  var root = document.documentElement, full = 0;
+  function measure() {
+    var w = root.clientWidth, h = root.clientHeight, a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height), up = h > w, gap = (up ? b : a) - h;
+    var deep = w === (up ? a : b) && gap > 0 && gap <= 100; full = deep ? h + gap : h;
+    root.classList.toggle('deep', deep); root.style.setProperty('--full', full + 'px');
+  }
+  measure(); addEventListener('resize', measure, true); addEventListener('orientationchange', measure, true); addEventListener('pageshow', measure); setInterval(measure, 500);
+  try { Object.defineProperty(window, 'innerHeight', { configurable: true, get: function () { return full; } }); } catch (e) { }
+})();
+</script>
 </head>
 <body>
 <div id="game"><p style="padding:24px">Loading Free the Nine</p></div>
 <script type="module">
-// Progress brought over from the old address arrives after the # in the link. It never replaces progress already saved here.
+// Progress can arrive after the # in the link: from the old address, or from Safari into the Home Screen copy. It never replaces progress already here.
 const KEYS = ['grand-tour', 'grand-tour-campaign', 'grand-tour-best', 'grand-tour-side', 'free-the-nine-settings', 'free-the-nine-buttons'];
+const played = () => { if (localStorage.getItem('grand-tour-best') || localStorage.getItem('grand-tour')) return true; try { return Object.keys(JSON.parse(localStorage.getItem('grand-tour-campaign')).done).length > 0; } catch { return false; } };
+const clean = () => { if (location.hash.startsWith('#save=')) history.replaceState(null, '', location.pathname); };
 try {
   if (location.hash.startsWith('#save=')) {
     const s = JSON.parse(decodeURIComponent(location.hash.slice(6)));
-    if (!KEYS.some(k => localStorage.getItem(k) !== null)) for (const k of KEYS) if (typeof s[k] === 'string') localStorage.setItem(k, s[k]);
+    if (!played()) for (const k of KEYS) if (typeof s[k] === 'string') localStorage.setItem(k, s[k]);
   }
 } catch { }
-if (location.hash.startsWith('#save=')) history.replaceState(null, '', location.pathname);
+clean();
+// While the Add to Home Screen steps are open, the address carries the progress, so the new icon starts with it. Closing them takes it out again.
+addEventListener('click', e => {
+  if (e.target.id === 'full' && !document.getElementById('app')?.hidden) {
+    const s = {}; try { if (played()) for (const k of KEYS) { const v = localStorage.getItem(k); if (v !== null) s[k] = v; } } catch { }
+    if (Object.keys(s).length) history.replaceState(null, '', location.pathname + '#save=' + encodeURIComponent(JSON.stringify(s)));
+  } else if (e.target.id === 'appok') clean();
+});
 const el = document.getElementById('game');
 try { const game = await import('./free-the-nine-v9.js'); await game.start(el, 'planet-maps.bin'); }
 catch (e) {

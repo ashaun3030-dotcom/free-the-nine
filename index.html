@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free the Nine</title>
+<meta name="description" content="A 3D space combat game: free nine worlds from the aliens.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Free the Nine">
+<meta property="og:title" content="Free the Nine">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<style>
+@font-face{font-family:B612;font-weight:400;font-display:swap;src:url(b612-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:B612;font-weight:700;font-display:swap;src:url(b612-latin-700-normal.woff2) format('woff2')}
+html,body{margin:0;background:#000;color:#f1f0ec;font:16px/1.45 B612,'Trebuchet MS',sans-serif}
+</style>
+</head>
+<body>
+<div id="game"><p style="padding:24px">Loading Free the Nine</p></div>
+<script type="module">
+// Progress brought over from the old address arrives after the # in the link. It never replaces progress already saved here.
+const KEYS = ['grand-tour', 'grand-tour-campaign', 'grand-tour-best', 'grand-tour-side', 'free-the-nine-settings', 'free-the-nine-buttons'];
+try {
+  if (location.hash.startsWith('#save=')) {
+    const s = JSON.parse(decodeURIComponent(location.hash.slice(6)));
+    if (!KEYS.some(k => localStorage.getItem(k) !== null)) for (const k of KEYS) if (typeof s[k] === 'string') localStorage.setItem(k, s[k]);
+  }
+} catch { }
+if (location.hash.startsWith('#save=')) history.replaceState(null, '', location.pathname);
+const el = document.getElementById('game');
+try { const game = await import('./free-the-nine-v9.js'); await game.start(el, 'planet-maps.bin'); }
+catch (e) {
+  console.error(e); const b = document.getElementById('start'), t = 'The game did not load. Reload the page to try again.';
+  if (!b) el.textContent = t; else if (!b.textContent.includes('WebGL')) b.textContent = t;
+}
+</script>
+</body>
+</html>

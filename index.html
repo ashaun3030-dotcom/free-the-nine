@@ -13,8 +13,8 @@
 <meta property="og:title" content="Free the Nine">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-180.png">
-<link rel="modulepreload" href="free-the-nine-v14.js">
-<link rel="preload" href="free-the-nine-v14-maps.bin" as="fetch" crossorigin>
+<link rel="modulepreload" href="free-the-nine-v15.js">
+<link rel="preload" href="free-the-nine-v15-maps.bin" as="fetch" crossorigin>
 <style>
 @font-face{font-family:B612;font-weight:400;font-display:swap;src:url(b612-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:B612;font-weight:700;font-display:swap;src:url(b612-latin-700-normal.woff2) format('woff2')}
@@ -60,7 +60,7 @@ addEventListener('click', e => {
   } else if (e.target.id === 'appok') clean();
 });
 const el = document.getElementById('game');
-try { const game = await import('./free-the-nine-v14.js'); await game.start(el); }
+try { const game = await import('./free-the-nine-v15.js'); await game.start(el); }
 catch (e) {
   console.error(e); const b = document.getElementById('start'), t = 'The game did not load. Reload the page to try again.';
   if (!b) el.textContent = t; else if (!b.textContent.includes('WebGL')) b.textContent = t;

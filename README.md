@@ -5,5 +5,6 @@ A 3D space combat game for the browser. Free nine worlds from the aliens.
 - Planet maps: [Solar System Scope](https://www.solarsystemscope.com/textures/) (CC BY 4.0), NASA and USGS. Io: NASA/JPL/USGS. Titan: NASA/JPL/Space Science Institute. Maps were resized.
 - Sounds: CC0 recordings by Kenney, Team Forbidden / Warfork, rubberduck, Wyzowl, Soundza, Karoryfer Samples, Fugue State Audio and Freesound recordists.
 - [three.js](https://threejs.org) (MIT, see three-license.txt). B612 lettering (SIL Open Font License, see b612-license.txt).
+- [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT, see meshoptimizer-license.txt). The ship was modelled with [Blender](https://www.blender.org).
 
 The game itself is not open source: all rights reserved.

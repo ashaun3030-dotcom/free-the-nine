@@ -58,7 +58,7 @@ addEventListener('click', e => {
   } else if (e.target.id === 'appok') clean();
 });
 const el = document.getElementById('game');
-try { const game = await import('./free-the-nine-v10c.js'); await game.start(el, 'planet-maps.bin'); }
+try { const game = await import('./free-the-nine-v11.js'); await game.start(el, 'planet-maps.bin'); }
 catch (e) {
   console.error(e); const b = document.getElementById('start'), t = 'The game did not load. Reload the page to try again.';
   if (!b) el.textContent = t; else if (!b.textContent.includes('WebGL')) b.textContent = t;

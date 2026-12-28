@@ -1,5 +1,5 @@
 # Free the Nine
-A 3D space combat game for the browser. Free nine worlds from the aliens.
+A 3D space combat game for the browser. Free nine worlds from the aliens, then stop their queen in chapter 10.
 
 ## Credits
 - Planet maps: [Solar System Scope](https://www.solarsystemscope.com/textures/) (CC BY 4.0), NASA and USGS. Io: NASA/JPL/USGS. Titan: NASA/JPL/Space Science Institute. Maps were resized.

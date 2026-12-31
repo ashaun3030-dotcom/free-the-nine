@@ -9,3 +9,5 @@ A 3D space combat game for the browser. Free nine worlds from the aliens, then s
 - [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT, see meshoptimizer-license.txt). The ship was modelled with [Blender](https://www.blender.org).
 
 The game itself is not open source: all rights reserved.
+
+The photographs on the ground, cliffs and rocks of the landings are from Poly Haven (polyhaven.com), CC0.
